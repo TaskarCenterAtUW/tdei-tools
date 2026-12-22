@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/) and [Conventional Commits](https://www.conventionalcommits.org/).
 
+## Utilities: 2026-12-22
+
+### Added
+
+- Added `requirements.txt` for the Python utilities, with install instructions in the README
+
 ## Utilities: 2026-11-25
 
 ### Added
