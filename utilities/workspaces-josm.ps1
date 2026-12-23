@@ -1,7 +1,7 @@
 #!/usr/bin/env pwsh
 # Name: Workspaces JOSM Settings Script
-# Version: 3.0.0
-# Date: 2026-09-18
+# Version: 3.0.3
+# Date: 2026-12-22
 # License: CC-BY-ND 4.0 International
 # Author: Amy Bordenave, Taskar Center for Accessible Technology, University of Washington
 
@@ -61,7 +61,7 @@
     https://github.com/TaskarCenterAtUW/tdei-tools
 #>
 
-Write-Host "Workspaces JOSM Settings Script v3.0.2" -ForegroundColor DarkBlue
+Write-Host "Workspaces JOSM Settings Script v3.0.3" -ForegroundColor DarkBlue
 Write-Host ""
 Write-Host "Step 1 - Enter the Environment of the Workspace you wish to edit, in the format 'dev', 'stage', or 'prod'" -ForegroundColor Green
 Write-Host "  Example - If your Workspace URL is 'https://workspaces-stage.sidewalks.washington.edu/workspace/351/settings' enter 'stage'" -ForegroundColor DarkGreen
