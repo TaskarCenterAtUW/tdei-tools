@@ -2,8 +2,8 @@
 # This script is designed to be run in a PowerShell environment.
 
 # Name: Workspaces Export Script
-# Version: 2.0.2
-# Date: 2026-03-02
+# Version: 2.0.3
+# Date: 2026-12-22
 # License: CC-BY-ND 4.0 International
 # Author: Amy Bordenave, Taskar Center for Accessible Technology, University of Washington
 
@@ -61,14 +61,14 @@
 #>
 
 # Ask for and validate inputs
-Write-Host "Workspaces Export Script v2.0.0"
+Write-Host "Workspaces Export Script v2.0.3"
 Write-Host "Step 1 - Enter the Environment of the dataset you wish to export, in the format 'dev', 'stage', or 'prod'"
 Write-Host "Example - If your Workspace URL is 'https://workspaces-stage.sidewalks.washington.edu/workspace/351/settings' enter 'stage'"
 $workspaceEnv = Read-Host
 
 if ($workspaceEnv -notin @('dev', 'stage', 'prod')) {
     Write-Host "Invalid Environment. Please enter 'dev', 'stage', or 'prod'." -ForegroundColor Red
-    exit
+    exit 1
 }
 
 Write-Host "Step 2 - Enter your API key from the corresponding TDEI Portal, in the format 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'"
@@ -81,7 +81,7 @@ $workspaceId = Read-Host
 
 if (-not $workspaceId -or $workspaceId -notmatch '^\d+$') {
     Write-Host "Invalid Workspace ID. Please enter the numeric Workspace ID." -ForegroundColor Red
-    exit
+    exit 1
 }
 
 Write-Host "Step 4 - Enter the name of the output file, in the format 'filename.osm'"
@@ -90,7 +90,7 @@ $outputFileName = Read-Host
 
 if (-not $outputFileName -or $outputFileName -notmatch '\.osm$') {
     Write-Host "Invalid output file name. Please enter a name ending with '.osm'." -ForegroundColor Red
-    exit
+    exit 1
 }
 
 # Convert the secure string API key to a regular string
@@ -123,7 +123,7 @@ try {
     $bboxData = $response.Content | ConvertFrom-Json
 } catch {
     Write-Host "Error fetching BBOX data: $($_.Exception.Message)" -ForegroundColor Red
-    exit
+    exit 1
 }
 
 # Assign values to separate variables
@@ -141,7 +141,7 @@ if (Test-Path $outputFileName) {
     $overwrite = Read-Host -Prompt "File '$outputFileName' already exists. Overwrite? (y/n)"
     if ($overwrite -ne 'y') {
         Write-Host "Operation canceled." -ForegroundColor Yellow
-        exit
+        exit 0
     }
 }
 
@@ -150,5 +150,5 @@ try {
     Invoke-WebRequest -Uri $exportUrl -Headers $headers -OutFile $outputFileName -ErrorAction Stop
 } catch {
     Write-Host "Error exporting data: $($_.Exception.Message)" -ForegroundColor Red
-    exit
+    exit 1
 }

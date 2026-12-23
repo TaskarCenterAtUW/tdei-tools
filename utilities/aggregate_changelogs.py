@@ -279,6 +279,7 @@ def request_bytes(
                 return response.read()
         except HTTPError as exc:
             details = exc.read().decode("utf-8", errors="replace")
+            exc.close()
             retryable = exc.code in {429, 500, 502, 503, 504} or (
                 exc.code == 403
                 and exc.headers.get("X-RateLimit-Remaining") == "0"

@@ -2,8 +2,8 @@
 # This script is designed to be run in a PowerShell environment.
 
 # Name: TDEI Tools - Images Exif Data Update Script
-# Version: 4.0.2
-# Date: 2026-03-02
+# Version: 4.0.3
+# Date: 2026-12-22
 # License: CC-BY-ND 4.0 International
 # Author: Amy Bordenave, Taskar Center for Accessible Technology, University of Washington
 
@@ -78,7 +78,7 @@ param(
 
 # Display script header with version and mode
 $scriptMode = if ($Recursive) { "Recursive" } else { "Directory Only" }
-Write-Host "TDEI Tools Images Exif Data Update Script v4.0.0 ($scriptMode)" -ForegroundColor Blue
+Write-Host "TDEI Tools Images Exif Data Update Script v4.0.3 ($scriptMode)" -ForegroundColor Blue
 
 if ($Recursive) {
     Write-Host "This script removes all metadata from PNG files in a specified directory and all of its subdirectories and adds CC0 copyright tags to each image." -ForegroundColor Cyan
@@ -91,13 +91,13 @@ $directory = Read-Host -Prompt "Enter the full path to the directory containing 
 
 # Check if the directory exists
 if (-not (Test-Path -Path $directory)) {
-    Write-Error "The specified directory cannot be accessed." -ForegroundColor Red
+    Write-Error "The specified directory cannot be accessed."
     exit 1
 }
 
 # Check if exiftool is installed
 if (-not (Get-Command "exiftool" -ErrorAction SilentlyContinue)) {
-    Write-Error "ExifTool is not installed. Please install it from https://exiftool.org/install.html" -ForegroundColor Red
+    Write-Error "ExifTool is not installed. Please install it from https://exiftool.org/install.html"
     exit 1
 }
 

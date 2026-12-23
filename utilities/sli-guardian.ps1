@@ -2,8 +2,8 @@
 # This script is designed to be run in a PowerShell environment.
 
 # Name: SLI Guardian
-# Version: 6.0.2
-# Date: 2026-03-02
+# Version: 6.0.3
+# Date: 2026-12-22
 # Author: Amy Bordenave, Taskar Center for Accessible Technology, University of Washington
 # License: CC-BY-ND 4.0 International
 
@@ -106,7 +106,7 @@ param(
 $script:ImageExtensions = @('.jpg', '.jpeg', '.png', '.gif', '.bmp', '.tiff', '.tif')
 $script:JpegExtensions = @('.jpg', '.jpeg')
 
-Write-Host "SLI Guardian v6.0.0" -ForegroundColor Cyan
+Write-Host "SLI Guardian v6.0.3" -ForegroundColor Cyan
 Write-Host "Max Parallel Jobs: $maxParallel | Batch Size: $batchSize | JPEG Quality: $jpegQuality" -ForegroundColor Cyan
 
 # Step 1: Validation
