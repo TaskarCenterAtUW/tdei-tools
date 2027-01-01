@@ -3,5 +3,5 @@
 # utilities/list-members.py
 requests>=2.34.2,<3
 
-# utilities/preset-converter/tests
+# utilities/tests and utilities/preset-converter/tests
 pytest>=9.2.0,<10

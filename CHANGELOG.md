@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/) and [Conventional Commits](https://www.conventionalcommits.org/).
 
+## Utilities: 2026-12-30
+
+### Added
+
+- Added a utility to extract boundary GeoJSON from TDEI metadata files and one-dataset connector responses, rejecting cut-off responses and warning about reversed coordinates
+
 ## Utilities: 2026-12-22
 
 ### Added
