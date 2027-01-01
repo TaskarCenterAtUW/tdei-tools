@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Added
 
-- Added a utility to extract boundary GeoJSON from TDEI metadata files and one-dataset connector responses, rejecting cut-off responses and warning about reversed coordinates
+- Added a utility to extract boundary GeoJSON from TDEI metadata files
 
 ## Utilities: 2026-12-22
 
